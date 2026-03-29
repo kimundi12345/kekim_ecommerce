@@ -1,16 +1,16 @@
-# Ignore Composer dependencies
+# Composer dependencies
 /vendor/
 
-# Ignore Node.js dependencies
+# Node.js dependencies
 /node_modules/
 
-# Ignore logs and temporary files
+# Logs and temp files
 *.log
 *.tmp
 
-# Ignore environment files
+# Environment files
 .env
 
-# Ignore OS-specific files
+# OS-specific files
 Thumbs.db
 .DS_Store
