@@ -1,31 +1,51 @@
 <?php
 session_start();
 include("../config/db.php");
-include("recommendations.php"); 
+// After your cart display code
+include("ai_recommendations.php");
+
 
 
 if (!isset($_SESSION['cart'])) {
     $_SESSION['cart'] = [];
 }
 
+$cart_count = isset($_SESSION['cart']) ? array_sum($_SESSION['cart']) : 0;
+
+// Add to cart
 // Add to cart
 if (isset($_GET['add'])) {
+
     $id = $_GET['add'];
-    $_SESSION['cart'][$id] = ($_SESSION['cart'][$id] ?? 0) + 1;
+
+    // Get product stock
+    $product = $conn->query("SELECT stock FROM products WHERE id='$id'")->fetch_assoc();
+
+    $current_qty = $_SESSION['cart'][$id] ?? 0;
+
+    // ✅ Check stock before adding
+    if($current_qty < $product['stock']){
+        $_SESSION['cart'][$id] = $current_qty + 1;
+    } else {
+        echo "<script>alert('Stock limit reached!'); window.location='cart.php';</script>";
+        exit();
+    }
+
     header("Location: cart.php");
     exit();
-}
 
-// Remove item
-if (isset($_GET['remove'])) {
-    unset($_SESSION['cart'][$_GET['remove']]);
-    header("Location: cart.php");
-    exit();
-}
+    // Remove item
 
-// Cart count
-$cart_count = array_sum($_SESSION['cart']);
+}
 ?>
+<?php
+
+if (isset($_GET['remove'])) {
+    $id = $_GET['remove'];
+    unset($_SESSION['cart'][$id]);
+    header("Location: cart.php");
+    exit();
+}?>
 
 <!-- 🛒 HEADER -->
 <div style="

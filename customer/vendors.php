@@ -1,7 +1,8 @@
 <?php
 include("../config/db.php");
 
-$result = $conn->query("SELECT shop_name, latitude, longitude FROM vendors");
+// Include all fields you need
+$result = $conn->query("SELECT id, shop_name, latitude, longitude, phone, email FROM vendors");
 
 $data = [];
 
@@ -10,3 +11,4 @@ while($row = $result->fetch_assoc()){
 }
 
 echo json_encode($data);
+?>

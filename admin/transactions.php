@@ -1,7 +1,6 @@
 <?php
 include("../includes/header.php");
 include("../config/db.php");
-
 $result = $conn->query("SELECT * FROM transactions ORDER BY id DESC");
 ?>
 
@@ -31,7 +30,7 @@ $result = $conn->query("SELECT * FROM transactions ORDER BY id DESC");
     <?php while ($t = $result->fetch_assoc()): ?>
     <tr style="text-align:center; border-bottom:1px solid #ddd;">
         <td style="padding:10px;"><?php echo $t['id']; ?></td>
-        <td><?php echo $t['order_id']; ?></td>
+       <td><?php echo $t['order_id']; ?></td>
         <td style="color:green; font-weight:bold;"><?php echo $t['mpesa_code']; ?></td>
         <td>KES <?php echo number_format($t['amount'], 2); ?></td>
         <td><?php echo $t['phone']; ?></td>
